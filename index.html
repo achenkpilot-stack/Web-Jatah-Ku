@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami — JatahKu</title>
+  <style>
+    :root {
+      --jk-primary: #0F3D7F;
+      --jk-primary-soft: #B8C7E6;
+      --jk-surface: #FFFFFF;
+      --jk-surface-alt: #F1F5FB;
+      --jk-divider: #E3E8F0;
+      --jk-text: #16213E;
+      --jk-text-secondary: #5D6B86;
+      --jk-income: #1F9D7A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--jk-primary);
+      color: var(--jk-text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .hero {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 56px 24px 44px;
+      color: #FFFFFF;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--jk-primary-soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--jk-primary-soft);
+      font-size: 1.05rem;
+    }
+
+    /* Sheet putih */
+    .sheet {
+      background-color: var(--jk-surface);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      min-height: calc(100vh - 210px);
+      padding: 48px 24px 64px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--jk-text);
+    }
+
+    .section-header p {
+      color: var(--jk-text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Grid 3 profil */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .profile-card {
+      background-color: var(--jk-surface-alt);
+      border: 1px solid var(--jk-divider);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(15, 61, 127, 0.08);
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      overflow: hidden;
+      background-color: var(--jk-primary);
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 61, 127, 0.16);
+      margin-bottom: 18px;
+    }
+
+    .profile-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--jk-text);
+    }
+
+    .role {
+      display: inline-block;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--jk-income);
+      background: rgba(31, 157, 122, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .bio {
+      font-size: 0.94rem;
+      color: var(--jk-text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* Tombol kontak WA, IG, Email */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--jk-divider);
+      background-color: #FFFFFF;
+      color: var(--jk-text);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .contact-btn:hover {
+      border-color: var(--jk-primary);
+      color: var(--jk-primary);
+      background-color: #EEF3FA;
+    }
+
+    .contact-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 860px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="badge">JatahKu • Tim Pengembang</span>
+    <h1>About Us</h1>
+    <p>
+      Kami membangun aplikasi pencatat keuangan dan jatah belanja harian untuk membantu
+      mahasiswa kos mengelola kiriman bulanan agar tetap terkendali hingga akhir bulan.
+    </p>
+  </header>
+
+  <main class="sheet">
+    <div class="container">
+      <div class="section-header">
+        <h2>Tim Pengembang</h2>
+        <p>Tiga anggota di balik perancangan, database, dan antarmuka JatahKu.</p>
+      </div>
+
+      <section class="team-grid" aria-label="Profil 3 anggota tim">
+        <!-- Profil 1 -->
+        <article class="profile-card">
+          <img class="avatar" src="img/foto_m%20arlen%20fauzi.jpeg" alt="Foto m arlen fauzi" />
+          <h3>m arlen fauzi</h3>
+          <span class="role">Android & UI/UX</span>
+          <p class="bio">
+            Menyusun tata letak Material Design, alur navigasi antarhalaman, serta konsistensi komponen visual.
+          </p>
+          <div class="contact-links">
+            <a class="contact-btn" href="https://wa.me/6282268759586?text=Halo%20Arlen%2C%20saya%20ingin%20bertanya%20soal%20JatahKu" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp m arlen fauzi">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.24 4.53 4.65-1.22A10 10 0 1 0 12 2zm5.2 14.3c-.22.62-1.3 1.19-1.8 1.26-.48.07-1.08.1-1.74-.11-.4-.13-.92-.3-1.58-.59-2.78-1.2-4.6-4-4.74-4.18-.14-.18-1.13-1.5-1.13-2.86 0-1.36.71-2.03.97-2.3.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.23.56.78 1.9.85 2.04.07.14.12.3.02.48-.1.18-.15.3-.3.46-.14.16-.3.36-.43.48-.14.14-.29.3-.12.58.17.28.75 1.24 1.6 2 1.1.98 2.03 1.29 2.31 1.43.28.14.45.12.61-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.7-.15 1.32z"/></svg>
+              WA
+            </a>
+            <a class="contact-btn" href="https://instagram.com/arlenfauzi2004" target="_blank" rel="noopener noreferrer" aria-label="Instagram m arlen fauzi">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              IG
+            </a>
+            <a class="contact-btn" href="mailto:arlenmuhammad701@gmail.com?subject=Pertanyaan%20JatahKu" aria-label="Email m arlen fauzi">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v.2l8 5 8-5V8H4zm16 8V10.5l-7.47 4.67a1 1 0 0 1-1.06 0L4 10.5V16h16z"/></svg>
+              Email
+            </a>
+          </div>
+        </article>
+
+        <!-- Profil 2 -->
+        <article class="profile-card">
+          <img class="avatar" src="img/foto_riana%20desilianti.jpeg" alt="Foto Riana desilianti" />
+          <h3>Riana desilianti</h3>
+          <span class="role">Database & Logika</span>
+          <p class="bio">
+            Mengelola penyimpanan SQLite, operasi CRUD transaksi, dan perhitungan jatah belanja harian.
+          </p>
+          <div class="contact-links">
+            <a class="contact-btn" href="https://wa.me/6281372558453?text=Halo%20Riana%2C%20saya%20ingin%20bertanya%20soal%20JatahKu" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Riana desilianti">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.24 4.53 4.65-1.22A10 10 0 1 0 12 2zm5.2 14.3c-.22.62-1.3 1.19-1.8 1.26-.48.07-1.08.1-1.74-.11-.4-.13-.92-.3-1.58-.59-2.78-1.2-4.6-4-4.74-4.18-.14-.18-1.13-1.5-1.13-2.86 0-1.36.71-2.03.97-2.3.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.23.56.78 1.9.85 2.04.07.14.12.3.02.48-.1.18-.15.3-.3.46-.14.16-.3.36-.43.48-.14.14-.29.3-.12.58.17.28.75 1.24 1.6 2 1.1.98 2.03 1.29 2.31 1.43.28.14.45.12.61-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.7-.15 1.32z"/></svg>
+              WA
+            </a>
+            <a class="contact-btn" href="https://instagram.com/Rianadesilianti_" target="_blank" rel="noopener noreferrer" aria-label="Instagram Riana desilianti">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              IG
+            </a>
+            <a class="contact-btn" href="mailto:rianadesilianti2006@gmail.com?subject=Pertanyaan%20JatahKu" aria-label="Email Riana desilianti">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v.2l8 5 8-5V8H4zm16 8V10.5l-7.47 4.67a1 1 0 0 1-1.06 0L4 10.5V16h16z"/></svg>
+              Email
+            </a>
+          </div>
+        </article>
+
+        <!-- Profil 3 -->
+        <article class="profile-card">
+          <img class="avatar" src="img/foto_putri%20aulia.jpeg" alt="Foto Putri aulia" />
+          <h3>Putri aulia</h3>
+          <span class="role">QA & Dokumentasi</span>
+          <p class="bio">
+            Menguji validasi form, skenario peringatan anggaran, serta dokumentasi modul dan presentasi.
+          </p>
+          <div class="contact-links">
+            <a class="contact-btn" href="https://wa.me/6285187183250?text=Halo%20Putri%2C%20saya%20ingin%20bertanya%20soal%20JatahKu" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Putri aulia">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.24 4.53 4.65-1.22A10 10 0 1 0 12 2zm5.2 14.3c-.22.62-1.3 1.19-1.8 1.26-.48.07-1.08.1-1.74-.11-.4-.13-.92-.3-1.58-.59-2.78-1.2-4.6-4-4.74-4.18-.14-.18-1.13-1.5-1.13-2.86 0-1.36.71-2.03.97-2.3.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.23.56.78 1.9.85 2.04.07.14.12.3.02.48-.1.18-.15.3-.3.46-.14.16-.3.36-.43.48-.14.14-.29.3-.12.58.17.28.75 1.24 1.6 2 1.1.98 2.03 1.29 2.31 1.43.28.14.45.12.61-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.7-.15 1.32z"/></svg>
+              WA
+            </a>
+            <a class="contact-btn" href="https://instagram.com/utriiliaa" target="_blank" rel="noopener noreferrer" aria-label="Instagram Putri aulia">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+              IG
+            </a>
+            <a class="contact-btn" href="mailto:putriputrialia100207@gmail.com?subject=Pertanyaan%20JatahKu" aria-label="Email Putri aulia">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v.2l8 5 8-5V8H4zm16 8V10.5l-7.47 4.67a1 1 0 0 1-1.06 0L4 10.5V16h16z"/></svg>
+              Email
+            </a>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
